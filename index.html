@@ -3,7 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Эхокардиографическое исследование у взрослых</title>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>Medtrain EchoExpert</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap&subset=cyrillic,cyrillic-ext,latin,latin-ext" rel="stylesheet">
@@ -67,6 +72,30 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     font-feature-settings: 'tnum' 1, 'cv11' 1;
+    /* Content protection: prevent text selection, image dragging.
+       Inputs / textareas are explicitly re-enabled below.            */
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  /* Re-enable selection only where the user genuinely needs to interact
+     (form fields, AI text blocks, conclusion textarea, copy-to-EMR area). */
+  input, textarea, select, .narrative__output, .conclusion__output,
+  [contenteditable="true"] {
+    -webkit-user-select: text;
+    -moz-user-select: text;
+    -ms-user-select: text;
+    user-select: text;
+  }
+
+  /* Disable image dragging — prevents saving via drag-to-desktop */
+  img {
+    -webkit-user-drag: none;
+    user-drag: none;
+    pointer-events: auto;
   }
 
   button, input, select, textarea { font-family: inherit; }
@@ -2572,9 +2601,9 @@
       echo_increased: 'Повышенная',
       selectOption: 'выберите',
       interp_aorta_normal: 'Норма',
-      interp_aorta_ectasia: 'Эктазия (40–44 мм)',
-      interp_aorta_aneurysm: 'Аневризма (≥45 мм)',
-      interp_aorta_surgical: 'Аневризма — показания к хирургии (≥55 мм / Z≥4)',
+      interp_aorta_ectasia: 'Эктазия',
+      interp_aorta_aneurysm: 'Аневризма',
+      interp_aorta_surgical: 'Аневризма — показания к хирургическому лечению',
       needPatientData: 'укажите пол, рост, вес, ДР',
       // PA section
       paHint: 'Шаг 8: главный ствол ЛА с индексацией',
@@ -2659,7 +2688,7 @@
       param_AR_decT: 'Время полуспада AR (PHT)',
       param_AR_VC: 'Vena contracta AR',
       // TV params
-      param_TV_Vmax: 'Vmax трикуспидальной регургитации (для оценки давления в ЛА)',
+      param_TV_Vmax: 'Максимальная скорость транстрикуспидального потока',
       param_TV_PGmax: 'Пиковый градиент ТР (4·Vmax²)',
       param_TV_PGmean: 'Средний антеградный градиент на ТК (для оценки ТС)',
       param_TV_leaflets: 'Створки ТК',
@@ -2728,6 +2757,7 @@
       param_E_e_sept: 'E/e\' септальный',
       param_E_e_lat: 'E/e\' латеральный',
       param_E_e_avg: 'E/e\' усреднённый',
+      param_TR_Vmax_dia: 'Максимальная скорость транстрикуспидального потока',
       param_DIA_rhythm: 'Ритм',
       rhythm_sinus: 'Синусовый',
       rhythm_afib: 'Фибрилляция предсердий',
@@ -2768,7 +2798,7 @@
       cE_eSept: 'E/e\' септ',
       cE_eSeptForAFib: 'E/e\' септ или DT (для ФП)',
       cLAVi: 'LAVi >34 мл/м²',
-      cTRVmax: 'TR Vmax >2.8 м/с',
+      cTRVmax: 'TR Vmax >280 см/с',
       cDTShort: 'DT <160 мс',
       cDT: 'DT',
       cRestrictive: 'E/A ≥2 + DT <160 (рестриктивный)',
@@ -2813,6 +2843,7 @@
       interp_pap_moderate: 'Умеренное повышение',
       interp_pap_severe: 'Выраженное повышение',
       interp_mpap_normal: 'Норма',
+      interp_mpap_borderline_formula: 'Пограничное значение (расчёт по формуле, sPAP в норме)',
       interp_mpap_borderline: 'Пограничное значение',
       interp_mpap_ph: 'Лёгочная гипертензия',
       interp_mpap_severe_ph: 'Тяжёлая ЛГ',
@@ -2844,7 +2875,7 @@
       phenoIsoPostcap: 'Изолированная посткапиллярная ЛГ (E/e\' >14, PVR <3 WU)',
       phenoCombined: 'Комбинированная пре- и посткапиллярная ЛГ (Cpc-PH)',
       phenoUndetermined: 'Тип не определяется (mPAP ≥25, но E/e\' ≤14 и PVR <3)',
-      phenoNoPH: 'mPAP <25 мм рт.ст. — ЛГ нет',
+      phenoNoPH: 'ЛГ нет (mPAP ≤20 мм рт.ст. или пограничное по формуле)',
       phenoIncomplete: 'недостаточно данных для типирования',
       missingEeAvg: 'нет E/e\' avg',
       missingPVR: 'нет PVR (требуется TR Vmax + RVOT VTI)',
@@ -2951,6 +2982,7 @@
       printPopupBlocked: 'Браузер заблокировал открытие окна печати. Разрешите всплывающие окна для этого сайта.',
       // Interpretation labels
       interp_normal: 'Норма',
+      interp_use_index: 'Оценивается по индексу',
       interp_low: 'Ниже нормы',
       interp_high: 'Выше нормы',
       interp_mild_thickening: 'Лёгкое утолщение',
@@ -3210,9 +3242,9 @@
       echo_increased: 'Increased',
       selectOption: 'select',
       interp_aorta_normal: 'Normal',
-      interp_aorta_ectasia: 'Ectasia (40–44 mm)',
-      interp_aorta_aneurysm: 'Aneurysm (≥45 mm)',
-      interp_aorta_surgical: 'Aneurysm — surgical indication (≥55 mm / Z≥4)',
+      interp_aorta_ectasia: 'Ectasia',
+      interp_aorta_aneurysm: 'Aneurysm',
+      interp_aorta_surgical: 'Aneurysm — surgical indication',
       needPatientData: 'specify sex, height, weight, DOB',
       // PA section
       paHint: 'Step 8: main pulmonary artery with indexation',
@@ -3297,7 +3329,7 @@
       param_AR_decT: 'AR pressure half-time',
       param_AR_VC: 'AR vena contracta',
       // TV params
-      param_TV_Vmax: 'TR-jet peak velocity (for sPAP estimation)',
+      param_TV_Vmax: 'Peak transtricuspid flow velocity',
       param_TV_PGmax: 'Peak TR gradient (4·Vmax²)',
       param_TV_PGmean: 'Mean antegrade TV gradient (for TS assessment)',
       param_TV_leaflets: 'Tricuspid leaflets',
@@ -3366,6 +3398,7 @@
       param_E_e_sept: 'E/e\' septal',
       param_E_e_lat: 'E/e\' lateral',
       param_E_e_avg: 'E/e\' averaged',
+      param_TR_Vmax_dia: 'Peak transtricuspid flow velocity',
       param_DIA_rhythm: 'Rhythm',
       rhythm_sinus: 'Sinus',
       rhythm_afib: 'Atrial fibrillation',
@@ -3406,7 +3439,7 @@
       cE_eSept: 'E/e\' sept',
       cE_eSeptForAFib: 'E/e\' sept or DT (for AFib)',
       cLAVi: 'LAVi >34 mL/m²',
-      cTRVmax: 'TR Vmax >2.8 m/s',
+      cTRVmax: 'TR Vmax >280 cm/s',
       cDTShort: 'DT <160 ms',
       cDT: 'DT',
       cRestrictive: 'E/A ≥2 + DT <160 (restrictive)',
@@ -3451,6 +3484,7 @@
       interp_pap_moderate: 'Moderately elevated',
       interp_pap_severe: 'Severely elevated',
       interp_mpap_normal: 'Normal',
+      interp_mpap_borderline_formula: 'Borderline (formula-derived, sPAP normal)',
       interp_mpap_borderline: 'Borderline',
       interp_mpap_ph: 'Pulmonary hypertension',
       interp_mpap_severe_ph: 'Severe PH',
@@ -3482,7 +3516,7 @@
       phenoIsoPostcap: 'Isolated post-capillary PH (E/e\' >14, PVR <3 WU)',
       phenoCombined: 'Combined pre- and post-capillary PH (Cpc-PH)',
       phenoUndetermined: 'Phenotype undetermined (mPAP ≥25 but E/e\' ≤14 and PVR <3)',
-      phenoNoPH: 'mPAP <25 mmHg — no PH',
+      phenoNoPH: 'No PH (mPAP ≤20 mmHg or borderline by formula)',
       phenoIncomplete: 'insufficient data for phenotyping',
       missingEeAvg: 'no E/e\' avg',
       missingPVR: 'no PVR (TR Vmax + RVOT VTI required)',
@@ -3589,6 +3623,7 @@
       printPopupBlocked: 'Browser blocked the print window. Please allow pop-ups for this site.',
       // Interpretation labels
       interp_normal: 'Normal',
+      interp_use_index: 'Assessed by index',
       interp_low: 'Below normal',
       interp_high: 'Above normal',
       interp_mild_thickening: 'Mild thickening',
@@ -3783,32 +3818,32 @@
     IVSd: {
       section: 'LV', group: 'linear',
       labelKey: 'param_IVSd',
-      unit: 'см', unitEn: 'cm',
-      step: 0.1, min: 0.3, max: 3.0, placeholder: '0.9',
+      unit: 'мм', unitEn: 'mm',
+      step: 1, min: 3, max: 30, placeholder: '9',
       indexable: false,
       direction: 'thickness'  // affects interpretation labels (thickening vs dilation)
     },
     LVPWd: {
       section: 'LV', group: 'linear',
       labelKey: 'param_LVPWd',
-      unit: 'см', unitEn: 'cm',
-      step: 0.1, min: 0.3, max: 3.0, placeholder: '0.9',
+      unit: 'мм', unitEn: 'mm',
+      step: 1, min: 3, max: 30, placeholder: '9',
       indexable: false,
       direction: 'thickness'
     },
     LVIDd: {
       section: 'LV', group: 'linear',
       labelKey: 'param_LVIDd',
-      unit: 'см', unitEn: 'cm',
-      step: 0.1, min: 2.0, max: 9.0, placeholder: '4.8',
+      unit: 'мм', unitEn: 'mm',
+      step: 1, min: 20, max: 90, placeholder: '48',
       indexable: true,
       direction: 'cavity'  // dilation vs below-normal
     },
     LVIDs: {
       section: 'LV', group: 'linear',
       labelKey: 'param_LVIDs',
-      unit: 'см', unitEn: 'cm',
-      step: 0.1, min: 1.5, max: 8.0, placeholder: '3.0',
+      unit: 'мм', unitEn: 'mm',
+      step: 1, min: 15, max: 80, placeholder: '30',
       indexable: true,
       direction: 'cavity'
     },
@@ -3827,7 +3862,9 @@
         const id = Param.values.LVIDd;
         if (!iv || !pw || !id) return null;
         // Devereux: LVM = 0.8 × 1.04 × [(IVSd + LVPWd + LVIDd)³ − LVIDd³] + 0.6  (g)
-        return 0.8 * 1.04 * (Math.pow(iv + pw + id, 3) - Math.pow(id, 3)) + 0.6;
+        // Formula expects all dimensions in cm; we store in mm → convert.
+        const ivc = iv / 10, pwc = pw / 10, idc = id / 10;
+        return 0.8 * 1.04 * (Math.pow(ivc + pwc + idc, 3) - Math.pow(idc, 3)) + 0.6;
       }
     },
     LVMi: {
@@ -4005,26 +4042,26 @@
     },
     LVOT_Vmax_rest: {
       section: 'LV', group: 'hcm', labelKey: 'param_LVOT_Vmax_rest', displayAbbr: 'LVOT rest',
-      unit: 'м/с', unitEn: 'm/s',
-      step: 0.1, min: 0.5, max: 7.0, placeholder: '1.5',
+      unit: 'см/с', unitEn: 'cm/s',
+      step: 1, min: 50, max: 700, placeholder: '150',
       indexable: false,
       customInterpret: function (value) {
         if (value == null) return null;
-        // PG = 4·v². LVOTO: PG ≥30 mmHg (Vmax ≥2.74). Severe: PG ≥50 (Vmax ≥3.54).
-        if (value >= 3.54) return { severity: 'severe',   labelKey: 'interp_lvoto_severe',   source: 'ESC HCM 2014' };
-        if (value >= 2.74) return { severity: 'moderate', labelKey: 'interp_lvoto_rest',     source: 'ESC HCM 2014' };
+        // PG = 4·(v/100)². LVOTO: PG ≥30 mmHg → v ≥274 cm/s. Severe: PG ≥50 → v ≥354 cm/s.
+        if (value >= 354) return { severity: 'severe',   labelKey: 'interp_lvoto_severe',   source: 'ESC HCM 2014' };
+        if (value >= 274) return { severity: 'moderate', labelKey: 'interp_lvoto_rest',     source: 'ESC HCM 2014' };
         return { severity: 'normal', labelKey: 'interp_lvoto_none', source: 'ESC HCM 2014' };
       }
     },
     LVOT_Vmax_valsalva: {
       section: 'LV', group: 'hcm', labelKey: 'param_LVOT_Vmax_valsalva', displayAbbr: 'LVOT Val',
-      unit: 'м/с', unitEn: 'm/s',
-      step: 0.1, min: 0.5, max: 7.0, placeholder: '2.5',
+      unit: 'см/с', unitEn: 'cm/s',
+      step: 1, min: 50, max: 700, placeholder: '250',
       indexable: false,
       customInterpret: function (value) {
         if (value == null) return null;
-        if (value >= 3.54) return { severity: 'severe',   labelKey: 'interp_lvoto_severe', source: 'ESC HCM 2014' };
-        if (value >= 2.74) return { severity: 'moderate', labelKey: 'interp_lvoto_provoc', source: 'ESC HCM 2014' };
+        if (value >= 354) return { severity: 'severe',   labelKey: 'interp_lvoto_severe', source: 'ESC HCM 2014' };
+        if (value >= 274) return { severity: 'moderate', labelKey: 'interp_lvoto_provoc', source: 'ESC HCM 2014' };
         return { severity: 'normal', labelKey: 'interp_lvoto_none', source: 'ESC HCM 2014' };
       }
     },
@@ -4179,8 +4216,8 @@
     LAD: {
       section: 'LA', group: 'main',
       labelKey: 'param_LAD',
-      unit: 'см', unitEn: 'cm',
-      step: 0.1, min: 1.5, max: 7.0, placeholder: '3.5',
+      unit: 'мм', unitEn: 'mm',
+      step: 1, min: 15, max: 70, placeholder: '35',
       indexable: true,                 // LAD/BSA shown in indexed column
       indexedAbbr: 'LADi',
       direction: 'cavity'
@@ -4191,7 +4228,19 @@
       unit: 'мл', unitEn: 'ml',
       step: 1, min: 10, max: 400, placeholder: '55',
       indexable: false,                // LAVi (separate computed row) handles indexing
-      direction: 'cavity'
+      direction: 'cavity',
+      // Per ASE 2015 / BSE 2020: LAVi (indexed) is the preferred metric.
+      // When BSA is available, absolute LAV is NOT independently classified
+      // — the index governs the diagnosis (e.g. an absolutely-enlarged LA
+      // in a tall/large patient may have normal LAVi → not dilated).
+      customInterpret: function (value, patient) {
+        if (value == null) return null;
+        const c = state.computed;
+        if (c && (c.bsa || c.idealBSA)) {
+          return { severity: 'normal', labelKey: 'interp_use_index', source: 'ASE 2015' };
+        }
+        return null;
+      }
     },
     LAVi: {
       section: 'LA', group: 'main',
@@ -4232,7 +4281,7 @@
       section: 'RV', group: 'linear',
       labelKey: 'param_RVD1',
       unit: 'мм', unitEn: 'mm',
-      step: 1, min: 10, max: 80, placeholder: '35',
+      step: 10, min: 100, max: 800, placeholder: '350',
       indexable: false,
       direction: 'cavity'
     },
@@ -4240,7 +4289,7 @@
       section: 'RV', group: 'linear',
       labelKey: 'param_RVD2',
       unit: 'мм', unitEn: 'mm',
-      step: 1, min: 10, max: 70, placeholder: '28',
+      step: 10, min: 100, max: 700, placeholder: '280',
       indexable: false,
       direction: 'cavity'
     },
@@ -4248,7 +4297,7 @@
       section: 'RV', group: 'linear',
       labelKey: 'param_RVOTprox',
       unit: 'мм', unitEn: 'mm',
-      step: 1, min: 10, max: 60, placeholder: '28',
+      step: 10, min: 100, max: 600, placeholder: '280',
       indexable: false,
       direction: 'cavity'
     },
@@ -4256,7 +4305,7 @@
       section: 'RV', group: 'linear',
       labelKey: 'param_RVOTdist',
       unit: 'мм', unitEn: 'mm',
-      step: 1, min: 10, max: 50, placeholder: '22',
+      step: 10, min: 100, max: 500, placeholder: '220',
       indexable: false,
       direction: 'cavity'
     },
@@ -4264,7 +4313,7 @@
       section: 'RV', group: 'linear',
       labelKey: 'param_RVWT',
       unit: 'мм', unitEn: 'mm',
-      step: 0.1, min: 1, max: 20, placeholder: '4',
+      step: 1, min: 10, max: 200, placeholder: '40',
       indexable: false,
       direction: 'thickness'
     },
@@ -4301,7 +4350,21 @@
       unit: 'см²', unitEn: 'cm²',
       step: 0.1, min: 5, max: 60, placeholder: '15',
       indexable: false,                // RAAi (separate row) handles indexing
-      direction: 'cavity'
+      direction: 'cavity',
+      // Per BSE 2020: indexed measure (RAAi) is preferred whenever BSA is
+      // available. When RAAi can be computed, absolute RAA itself is NOT
+      // independently interpreted (the index governs the diagnosis).
+      customInterpret: function (value, patient) {
+        if (value == null) return null;
+        const c = state.computed;
+        // If BSA is available, RAAi will be displayed and interpreted —
+        // suppress the absolute interpretation to avoid contradicting it.
+        if (c && (c.bsa || c.idealBSA)) {
+          return { severity: 'normal', labelKey: 'interp_use_index', source: 'BSE 2020' };
+        }
+        // No BSA → fall back to absolute thresholds
+        return null;
+      }
     },
     RAAi: {
       section: 'RA', group: 'main',
@@ -4341,7 +4404,7 @@
       section: 'AO', group: 'main',
       labelKey: 'param_AoAnn',
       unit: 'мм', unitEn: 'mm',
-      step: 0.1, min: 10, max: 40, placeholder: '22',
+      step: 1, min: 10, max: 40, placeholder: '22',
       indexable: false,
       direction: 'cavity',
       customInterpret: aorticInterpret('annulus'),
@@ -4351,7 +4414,7 @@
       section: 'AO', group: 'main',
       labelKey: 'param_AoSin',
       unit: 'мм', unitEn: 'mm',
-      step: 0.1, min: 15, max: 80, placeholder: '32',
+      step: 1, min: 15, max: 80, placeholder: '32',
       indexable: false,
       direction: 'cavity',
       customInterpret: aorticInterpret('sinus'),
@@ -4361,7 +4424,7 @@
       section: 'AO', group: 'main',
       labelKey: 'param_AoAsc',
       unit: 'мм', unitEn: 'mm',
-      step: 0.1, min: 15, max: 90, placeholder: '30',
+      step: 1, min: 15, max: 90, placeholder: '30',
       indexable: false,
       direction: 'cavity',
       customInterpret: aorticInterpret('ascending'),
@@ -4385,7 +4448,7 @@
       section: 'PA', group: 'main',
       labelKey: 'param_MPA',
       unit: 'мм', unitEn: 'mm',
-      step: 0.1, min: 10, max: 60, placeholder: '24',
+      step: 1, min: 10, max: 60, placeholder: '24',
       indexable: false,                // MPAi (separate row) handles indexing
       direction: 'cavity'
     },
@@ -4432,15 +4495,19 @@
     /* ===== MITRAL VALVE (МК) — Main ===== */
     MV_Vmax: {
       section: 'MV', group: 'main', labelKey: 'param_MV_Vmax', displayAbbr: 'MV Vmax',
-      unit: 'м/с', unitEn: 'm/s',
+      unit: 'см/с', unitEn: 'cm/s',
       step: 0.1, min: 0.3, max: 4.0, placeholder: '0.9',
       indexable: false, direction: 'stenosis'
     },
     MV_PGmax: {
       section: 'MV', group: 'main', labelKey: 'param_MV_PGmax', displayAbbr: 'MV PGmax',
       unit: 'мм рт.ст.', unitEn: 'mmHg',
-      step: 0.1, min: 0, max: 60, placeholder: '3',
-      indexable: false, direction: 'stenosis'
+      step: 0.1, precision: 1,
+      computed: true, indexable: false, direction: 'stenosis',
+      compute: function () {
+        const v = Param.values.MV_Vmax;
+        return v == null ? null : (v * v) / 2500;
+      }
     },
     MV_PGmean: {
       section: 'MV', group: 'main', labelKey: 'param_MV_PGmean', displayAbbr: 'MV PGmean',
@@ -4511,7 +4578,7 @@
     },
     MR_Vmax: {
       section: 'MV', group: 'pisa', labelKey: 'param_MR_Vmax', displayAbbr: 'MR Vmax',
-      unit: 'м/с', unitEn: 'm/s', step: 0.1, min: 1, max: 8, placeholder: '5.0',
+      unit: 'см/с', unitEn: 'cm/s', step: 1, min: 100, max: 800, placeholder: '500',
       indexable: false
     },
     MR_EROA: {
@@ -4679,17 +4746,17 @@
     /* ===== AORTIC VALVE (АК) — Main ===== */
     AV_Vmax: {
       section: 'AV', group: 'main', labelKey: 'param_AV_Vmax', displayAbbr: 'AV Vmax',
-      unit: 'м/с', unitEn: 'm/s',
-      step: 0.1, min: 0.5, max: 7.0, placeholder: '1.3',
+      unit: 'см/с', unitEn: 'cm/s',
+      step: 1, min: 50, max: 700, placeholder: '130',
       indexable: false,
       customInterpret: function (value) {
         if (value == null) return null;
-        // ASE/EACVI 2017 AS classification by peak velocity
+        // ASE/EACVI 2017 AS classification by peak velocity (cm/s)
         let severity, labelKey;
-        if (value < 2.5)       { severity = 'normal';   labelKey = 'interp_normal'; }
-        else if (value < 3.0)  { severity = 'mild';     labelKey = 'interp_mild_stenosis'; }
-        else if (value < 4.0)  { severity = 'moderate'; labelKey = 'interp_moderate_stenosis'; }
-        else if (value < 5.0)  { severity = 'severe';   labelKey = 'interp_severe_stenosis'; }
+        if (value < 250)       { severity = 'normal';   labelKey = 'interp_normal'; }
+        else if (value < 300)  { severity = 'mild';     labelKey = 'interp_mild_stenosis'; }
+        else if (value < 400)  { severity = 'moderate'; labelKey = 'interp_moderate_stenosis'; }
+        else if (value < 500)  { severity = 'severe';   labelKey = 'interp_severe_stenosis'; }
         else                   { severity = 'severe';   labelKey = 'interp_very_severe_stenosis'; }
         return { severity, labelKey, source: 'ASE/EACVI 2017' };
       }
@@ -4697,8 +4764,12 @@
     AV_PGmax: {
       section: 'AV', group: 'main', labelKey: 'param_AV_PGmax', displayAbbr: 'AV PGmax',
       unit: 'мм рт.ст.', unitEn: 'mmHg',
-      step: 0.1, min: 0, max: 200, placeholder: '7',
-      indexable: false, direction: 'stenosis'
+      step: 0.1, precision: 1,
+      computed: true, indexable: false, direction: 'stenosis',
+      compute: function () {
+        const v = Param.values.AV_Vmax;
+        return v == null ? null : (v * v) / 2500;
+      }
     },
     AV_PGmean: {
       section: 'AV', group: 'main', labelKey: 'param_AV_PGmean', displayAbbr: 'AV PGmean',
@@ -4773,17 +4844,17 @@
     /* ===== AORTIC VALVE — Detailed (continuity for AS + decT for AR) ===== */
     LVOT_D: {
       section: 'AV', group: 'continuity', labelKey: 'param_LVOT_D', displayAbbr: 'LVOT D',
-      unit: 'см', unitEn: 'cm', step: 0.1, min: 1, max: 4, placeholder: '2.1',
+      unit: 'мм', unitEn: 'mm', step: 0.1, min: 1, max: 4, placeholder: '2.1',
       indexable: false
     },
     LVOT_VTI: {
       section: 'AV', group: 'continuity', labelKey: 'param_LVOT_VTI', displayAbbr: 'LVOT VTI',
-      unit: 'см', unitEn: 'cm', step: 0.1, min: 5, max: 50, placeholder: '20',
+      unit: 'мм', unitEn: 'mm', step: 0.1, min: 5, max: 50, placeholder: '20',
       indexable: false
     },
     AV_VTI: {
       section: 'AV', group: 'continuity', labelKey: 'param_AV_VTI', displayAbbr: 'AV VTI',
-      unit: 'см', unitEn: 'cm', step: 0.1, min: 10, max: 200, placeholder: '25',
+      unit: 'мм', unitEn: 'mm', step: 0.1, min: 10, max: 200, placeholder: '25',
       indexable: false
     },
     AVA: {
@@ -4835,7 +4906,7 @@
        Range up to ~6 m/s for severe PH. No stenosis interpretation. */
     TV_Vmax: {
       section: 'TV', group: 'main', labelKey: 'param_TV_Vmax', displayAbbr: 'TV Vmax',
-      unit: 'м/с', unitEn: 'm/s',
+      unit: 'см/с', unitEn: 'cm/s',
       step: 0.1, min: 0.2, max: 7.0, placeholder: '2.5',
       indexable: false
     },
@@ -4844,8 +4915,12 @@
     TV_PGmax: {
       section: 'TV', group: 'main', labelKey: 'param_TV_PGmax', displayAbbr: 'TV PGmax',
       unit: 'мм рт.ст.', unitEn: 'mmHg',
-      step: 0.1, min: 0, max: 200, placeholder: '25',
-      indexable: false
+      step: 0.1, precision: 1,
+      computed: true, indexable: false,
+      compute: function () {
+        const v = Param.values.TV_Vmax;
+        return v == null ? null : (v * v) / 2500;
+      }
     },
     /* TV_PGmean: antegrade mean transtricuspid gradient. Stenosis indicator. */
     TV_PGmean: {
@@ -4938,7 +5013,7 @@
     },
     TR_Vmax: {
       section: 'TV', group: 'tr_pisa', labelKey: 'param_TR_Vmax', displayAbbr: 'TR Vmax',
-      unit: 'м/с', unitEn: 'm/s', step: 0.1, min: 1, max: 7, placeholder: '3.0',
+      unit: 'см/с', unitEn: 'cm/s', step: 1, min: 100, max: 700, placeholder: '300',
       indexable: false
     },
     TR_EROA: {
@@ -4960,18 +5035,21 @@
     /* ===== PULMONARY VALVE (ПК) — Main ===== */
     PV_Vmax: {
       section: 'PV', group: 'main', labelKey: 'param_PV_Vmax', displayAbbr: 'PV Vmax',
-      unit: 'м/с', unitEn: 'm/s',
+      unit: 'см/с', unitEn: 'cm/s',
       step: 0.1, min: 0.3, max: 7.0, placeholder: '0.9',
       indexable: false, direction: 'stenosis'
     },
     PV_PGmax: {
       section: 'PV', group: 'main', labelKey: 'param_PV_PGmax', displayAbbr: 'PV PGmax',
       unit: 'мм рт.ст.', unitEn: 'mmHg',
-      step: 0.1, min: 0, max: 200, placeholder: '4',
-      indexable: false,
+      step: 0.1, precision: 1,
+      computed: true, indexable: false,
+      compute: function () {
+        const v = Param.values.PV_Vmax;
+        return v == null ? null : (v * v) / 2500;
+      },
       customInterpret: function (value) {
         if (value == null) return null;
-        // ESC/ERS for pulmonary stenosis classification (by peak gradient)
         let severity, labelKey;
         if (value < 36)        { severity = 'normal';   labelKey = 'interp_normal'; }
         else if (value <= 64)  { severity = 'moderate'; labelKey = 'interp_moderate_stenosis'; }
@@ -5164,6 +5242,19 @@
       }
     },
 
+    /* TR Vmax mirror — shown here for diastolic algorithm.
+       This is the SAME value as TV_Vmax from the Tricuspid Valve section.
+       Bidirectional sync: editing either field updates the other.        */
+    TR_Vmax_dia: {
+      section: 'DIA', group: 'ratios', labelKey: 'param_TR_Vmax_dia', displayAbbr: 'TR Vmax',
+      unit: 'см/с', unitEn: 'cm/s',
+      step: 1, min: 20, max: 700, placeholder: '250',
+      indexable: false,
+      // Mirror of TV_Vmax — not a separate stored value.
+      // Sync handled by special logic in Param.renderRow / Param.refresh.
+      mirrors: 'TV_Vmax'
+    },
+
     /* Group: Rhythm context (manual select) — other contexts auto-detected */
     DIA_rhythm: {
       section: 'DIA', group: 'context', labelKey: 'param_DIA_rhythm', displayAbbr: 'Rhythm',
@@ -5295,7 +5386,7 @@
 
     PR_EDV: {
       section: 'PH', group: 'pa_inputs', labelKey: 'param_PR_EDV', displayAbbr: 'PR EDV',
-      unit: 'м/с', unitEn: 'm/s', step: 0.1, min: 0, max: 4, placeholder: '1.2',
+      unit: 'см/с', unitEn: 'cm/s', step: 1, min: 0, max: 400, placeholder: '120',
       indexable: false
     },
     PR_meanG: {
@@ -5310,7 +5401,7 @@
     },
     RVOT_VTI: {
       section: 'PH', group: 'pa_inputs', labelKey: 'param_RVOT_VTI', displayAbbr: 'RVOT VTI',
-      unit: 'см', unitEn: 'cm', step: 0.1, min: 5, max: 40, placeholder: '18',
+      unit: 'мм', unitEn: 'mm', step: 0.1, min: 5, max: 40, placeholder: '18',
       indexable: false
     },
 
@@ -5321,10 +5412,12 @@
       computed: true, indexable: false,
       compute: function () {
         const tr = Param.values.TV_Vmax;
-        const rap = Param.values.RAP;
-        if (tr == null || rap == null) return null;
+        if (tr == null) return null;
+        // Use computed RAP, or fall back to 5 mmHg (ASE clinical default
+        // when IVC not assessed — better to estimate sPAP than skip entirely)
+        const rap = Param.values.RAP != null ? Param.values.RAP : 5;
         // sPAP = 4·(TR Vmax)² + RAP   (modified Bernoulli)
-        return 4 * tr * tr + rap;
+        return (tr * tr) / 2500 + rap;
       },
       customInterpret: function (value) {
         if (value == null) return null;
@@ -5339,14 +5432,10 @@
       unit: 'мм рт.ст.', unitEn: 'mmHg', precision: 0,
       computed: true, indexable: false,
       compute: function () {
-        // Prefer PR end-diastolic velocity if available
         const prEDV = Param.values.PR_EDV;
-        const rap = Param.values.RAP;
-        if (prEDV != null && rap != null) {
-          // dPAP = 4·(PR EDV)² + RAP
-          return 4 * prEDV * prEDV + rap;
-        }
-        return null;
+        if (prEDV == null) return null;
+        const rap = Param.values.RAP != null ? Param.values.RAP : 5;
+        return (prEDV * prEDV) / 2500 + rap;
       }
     },
     mPAP: {
@@ -5354,25 +5443,39 @@
       unit: 'мм рт.ст.', unitEn: 'mmHg', precision: 0,
       computed: true, indexable: false,
       compute: function () {
-        /* Strategy D — pick most reliable estimate based on available data.
-           Priority:
-             1) PR mean gradient + RAP        (most direct)
-             2) Syyed: (sPAP + 2·dPAP)/3      (if both sPAP & dPAP)
-             3) Chemla: 0.61·sPAP + 2         (fallback)                */
         const prMean = Param.values.PR_meanG;
-        const rap = Param.values.RAP;
+        const rap = Param.values.RAP != null ? Param.values.RAP : 5;
         const sPAP = Param.values.sPAP;
         const dPAP = Param.values.dPAP;
-        if (prMean != null && rap != null) return prMean + rap;
+        if (prMean != null) return prMean + rap;
         if (sPAP != null && dPAP != null) return (sPAP + 2 * dPAP) / 3;
         if (sPAP != null) return 0.61 * sPAP + 2;
         return null;
       },
       customInterpret: function (value) {
         if (value == null) return null;
-        // ESC/ERS 2022: mPAP >20 mmHg is the new threshold for PH
+        // ESC/ERS 2022: PH defined as mPAP >20 mmHg.
+        //
+        // However, when mPAP is derived from a formula (Chemla 0.61·sPAP+2
+        // or Syyed (sPAP+2·dPAP)/3) rather than measured directly, it
+        // inherits the uncertainty of sPAP. A typical case: sPAP 31 (well
+        // within normal <36) gives Chemla mPAP = 0.61·31+2 = 21 — formally
+        // >20, but it would be inconsistent to call this "PH" when sPAP
+        // itself is normal. We therefore avoid flagging borderline mPAP
+        // (≤25) when sPAP is normal and mPAP comes from indirect formulas.
+        const sPAP = Param.values.sPAP;
+        const prMean = Param.values.PR_meanG;
+        const directlyMeasured = (prMean != null);
+        if (!directlyMeasured && sPAP != null && sPAP < 36 && value <= 25) {
+          // sPAP normal, mPAP only mildly elevated by formula — borderline,
+          // not flagged as PH.
+          return {
+            severity: 'normal',
+            labelKey: 'interp_mpap_borderline_formula',
+            source: 'ESC/ERS 2022'
+          };
+        }
         if (value <= 20)       return { severity: 'normal',   labelKey: 'interp_mpap_normal', source: 'ESC/ERS 2022' };
-        if (value < 25)        return { severity: 'mild',     labelKey: 'interp_mpap_borderline', source: 'ESC/ERS 2022' };
         if (value < 35)        return { severity: 'moderate', labelKey: 'interp_mpap_ph', source: 'ESC/ERS 2022' };
         return { severity: 'severe', labelKey: 'interp_mpap_severe_ph', source: 'ESC/ERS 2022' };
       }
@@ -5408,30 +5511,30 @@
     IVSd: {
       source: 'ASE 2015',
       bySex: {
-        M: { thresholds: [0.6, 1.0, 1.3, 1.6] }, // < lo | normal-mild | mild-mod | mod-sev | severe
-        F: { thresholds: [0.6, 0.9, 1.2, 1.5] }
+        M: { thresholds: [6, 10, 13, 16] }, // < lo | normal-mild | mild-mod | mod-sev | severe
+        F: { thresholds: [6, 9, 12, 15] }
       }
     },
     LVPWd: {
       source: 'ASE 2015',
       bySex: {
-        M: { thresholds: [0.6, 1.0, 1.3, 1.6] },
-        F: { thresholds: [0.6, 0.9, 1.2, 1.5] }
+        M: { thresholds: [6, 10, 13, 16] },
+        F: { thresholds: [6, 9, 12, 15] }
       }
     },
     /* ASE 2015 Table 8 — LV internal dimensions (cm), sex-stratified */
     LVIDd: {
       source: 'ASE 2015',
       bySex: {
-        M: { thresholds: [4.2, 5.8, 6.3, 6.8] },
-        F: { thresholds: [3.8, 5.2, 5.6, 6.1] }
+        M: { thresholds: [42, 58, 63, 68] },
+        F: { thresholds: [38, 52, 56, 61] }
       }
     },
     LVIDs: {
       source: 'ASE 2015',
       bySex: {
-        M: { thresholds: [2.5, 4.0, 4.3, 4.5] },
-        F: { thresholds: [2.2, 3.5, 3.8, 4.1] }
+        M: { thresholds: [25, 40, 43, 45] },
+        F: { thresholds: [22, 35, 38, 41] }
       }
     },
 
@@ -5511,8 +5614,8 @@
     LAD: {
       source: 'ASE 2015 / BSE 2020',
       bySex: {
-        M: { thresholds: [3.0, 4.0, 4.6, 5.2] },
-        F: { thresholds: [2.7, 3.8, 4.2, 4.6] }
+        M: { thresholds: [30, 40, 46, 52] },
+        F: { thresholds: [27, 38, 42, 46] }
       }
     },
     /* ASE 2015 / BSE 2020 — LA volume (ml, biplane), sex-stratified */
@@ -5529,27 +5632,27 @@
     /* RV basal diameter (mm): ≤41 normal; severity grading per pragmatic clinical use */
     RVD1: {
       source: 'ASE 2015',
-      thresholds: [0, 41, 45, 49]
+      thresholds: [0, 410, 450, 490]
     },
     /* RV mid-cavity diameter (mm): ≤35 normal */
     RVD2: {
       source: 'ASE 2015',
-      thresholds: [0, 35, 40, 45]
+      thresholds: [0, 350, 400, 450]
     },
     /* RVOT proximal (mm), PSAX: ≤35 normal */
     RVOTprox: {
       source: 'ASE 2015',
-      thresholds: [0, 35, 40, 45]
+      thresholds: [0, 350, 400, 450]
     },
     /* RVOT distal (mm), PSAX: ≤27 normal */
     RVOTdist: {
       source: 'ASE 2015',
-      thresholds: [0, 27, 32, 37]
+      thresholds: [0, 270, 320, 370]
     },
     /* RV free wall thickness (mm): ≤5 normal */
     RVWT: {
       source: 'ASE 2015',
-      thresholds: [0, 5, 7, 9]
+      thresholds: [0, 50, 70, 90]
     },
     /* TAPSE (mm), INVERTED — ≥17 normal */
     TAPSE: {
@@ -5588,30 +5691,22 @@
     },
     /* MPAi (mm/m²) uses own customInterpret: ≤17 normal, ≤19 mild, ≤21 mod, >21 severe */
 
-    /* ===== VALVES — Stenosis severity (ASE/EACVI 2017) ===== */
+    /* ===== VALVES — Stenosis severity (ASE/EACVI 2017) =====
+       Velocities are stored in cm/s (Doppler standard for this app).
+       Thresholds reflect cm/s.                                            */
     /* MV stenosis */
-    MV_Vmax: { source: 'ASE/EACVI 2017', thresholds: [0, 1.3, 1.7, 2.0] },
+    MV_Vmax: { source: 'ASE/EACVI 2017', thresholds: [0, 130, 170, 200] },
     MV_PGmax: { source: 'ASE/EACVI 2017', thresholds: [0, 5, 10, 15] },
     MV_PGmean: { source: 'ASE/EACVI 2017', thresholds: [0, 5, 10, 15] },
     /* AV stenosis (Vmax and PGmean have customInterpret with very-severe support) */
     AV_PGmax: { source: 'ASE/EACVI 2017', thresholds: [0, 25, 40, 64] },
     /* ===== TRICUSPID VALVE — Stenosis interpretations =====
-       IMPORTANT semantic note: in clinical practice TV_Vmax is almost
-       always measured as the peak velocity of the TR jet (used for sPAP
-       estimation via 4·Vmax² + RAP), NOT as the antegrade transtricuspid
-       flow. The antegrade tricuspid flow is rarely measured (and is
-       typically <0.7 m/s even in normal hearts). Therefore TV_Vmax and
-       TV_PGmax (= 4·Vmax²) are NOT used as stenosis indicators here —
-       they would produce false-positive "severe TS" in any patient with
-       moderate TR. Stenosis severity is judged from:
-         • TV_PGmean (antegrade mean gradient) — significant TS if ≥5 mmHg
-         • TVA (calculated from PHT) — significant if ≤1.0 cm²
-       Note: per ESC/ASE, even peak velocity of antegrade flow >1 m/s
-       suggests TS, but this should be assessed only when explicit
-       antegrade Doppler is documented; we avoid auto-flagging here.       */
+       TV_Vmax (cm/s) here represents the TR-jet velocity used for sPAP,
+       NOT antegrade transtricuspid flow. No stenosis interpretation.
+       Stenosis judged from TV_PGmean and TVA only.                         */
     TV_PGmean: { source: 'ASE 2017', thresholds: [0, 2, 5, 10] },
     /* PV stenosis (PGmax has customInterpret) */
-    PV_Vmax: { source: 'ESC/ERS', thresholds: [0, 2.5, 3.0, 4.0] },
+    PV_Vmax: { source: 'ESC/ERS', thresholds: [0, 250, 300, 400] },
     PV_PGmean: { source: 'ESC/ERS', thresholds: [0, 15, 35, 60] },
 
     /* ===== VALVES — Regurgitation severity (ASE 2017 — Zoghbi et al.) ===== */
@@ -5896,15 +5991,23 @@
       if (!spec.computed) {
         const input = row.querySelector('.param-input');
         input.addEventListener('input', () => {
+          // For "mirror" params (e.g. TR_Vmax_dia → TV_Vmax), write to the
+          // source key so both fields stay in sync via a single source of truth.
+          const targetKey = spec.mirrors || key;
           if (spec.type === 'select') {
-            Param.values[key] = input.value || null;
+            Param.values[targetKey] = input.value || null;
           } else {
             const v = parseFloat(input.value);
-            Param.values[key] = isFinite(v) ? v : null;
+            Param.values[targetKey] = isFinite(v) ? v : null;
           }
           Param.refresh();
         });
-        if (Param.values[key] != null) input.value = Param.values[key];
+        // Initial display value
+        if (spec.mirrors && Param.values[spec.mirrors] != null) {
+          input.value = Param.values[spec.mirrors];
+        } else if (Param.values[key] != null) {
+          input.value = Param.values[key];
+        }
       }
 
       Param.refresh();
@@ -5916,7 +6019,18 @@
       const row = Param.rows[key];
       const spec = PARAMS[key];
       if (!row || !spec) return;
-      const value = Param.values[key];
+      // For mirror-params, the actual value lives in spec.mirrors target.
+      const valueSourceKey = spec.mirrors || key;
+      const value = Param.values[valueSourceKey];
+
+      // Mirror params: keep input synced with source value
+      if (spec.mirrors && !spec.computed) {
+        const input = row.querySelector('.param-input');
+        if (input && document.activeElement !== input) {
+          // Don't overwrite while user is typing
+          input.value = value != null ? value : '';
+        }
+      }
 
       // Sync computed values into the (readonly) input
       if (spec.computed) {
@@ -6053,25 +6167,54 @@
     return (valueCM - predicted) / c.sd;
   }
 
-  /* Aortic interpretation factory — combines EACVI 2014 absolute thresholds
-     with Z-score; final severity is the WORSE of the two classifications.   */
+  /* Aortic interpretation — combines absolute thresholds with Z-score.
+     Final severity = WORSE of the two classifications.
+     
+     Absolute thresholds are LEVEL-SPECIFIC and sex-specific
+     (EACVI 2015, Lang et al. JASE 28; Erbel 2014 ESC guidelines):
+
+       Annulus (M):     ULN ≈ 26 mm.  Mild ectasia 27-30, mod 31-39, severe ≥40
+       Annulus (F):     ULN ≈ 23 mm.  Mild 24-27, mod 28-35, severe ≥36
+       Sinuses (M):     ULN ≈ 40 mm.  Ectasia 40-44, aneurysm 45-54, severe ≥55
+       Sinuses (F):     ULN ≈ 36 mm.  Ectasia 36-39, aneurysm 40-49, severe ≥50
+       Ascending (M):   ULN ≈ 37 mm.  Ectasia 38-44, aneurysm 45-54, severe ≥55
+       Ascending (F):   ULN ≈ 34 mm.  Ectasia 35-40, aneurysm 41-49, severe ≥50
+
+     Z-score thresholds (Roman/Devereux 2012):
+       |Z| ≤2 normal, ≤3 mild ectasia, ≤4 aneurysm, >4 surgical                */
   function aorticInterpret(level) {
     return function (valueMM, patient) {
       if (valueMM == null) return null;
+      const sex = patient && patient.sex;
 
-      // Absolute interpretation (EACVI 2014) — only for sinus / ascending
+      // ===== Absolute interpretation, level- and sex-specific =====
       let absSev = null, absKey = null;
-      if (level === 'sinus' || level === 'ascending') {
-        if (valueMM < 40)       { absSev = 'normal';   absKey = 'interp_aorta_normal'; }
-        else if (valueMM < 45)  { absSev = 'mild';     absKey = 'interp_aorta_ectasia'; }
-        else if (valueMM < 55)  { absSev = 'moderate'; absKey = 'interp_aorta_aneurysm'; }
-        else                    { absSev = 'severe';   absKey = 'interp_aorta_surgical'; }
+      const thresholds = {
+        annulus: {
+          M: { ectasia: 26, aneurysm: 30, surgical: 40 },
+          F: { ectasia: 23, aneurysm: 28, surgical: 36 }
+        },
+        sinus: {
+          M: { ectasia: 40, aneurysm: 45, surgical: 55 },
+          F: { ectasia: 36, aneurysm: 40, surgical: 50 }
+        },
+        ascending: {
+          M: { ectasia: 37, aneurysm: 45, surgical: 55 },
+          F: { ectasia: 34, aneurysm: 41, surgical: 50 }
+        }
+      };
+      const th = sex ? (thresholds[level] && thresholds[level][sex]) : null;
+      if (th) {
+        if (valueMM < th.ectasia)       { absSev = 'normal';   absKey = 'interp_aorta_normal'; }
+        else if (valueMM < th.aneurysm) { absSev = 'mild';     absKey = 'interp_aorta_ectasia'; }
+        else if (valueMM < th.surgical) { absSev = 'moderate'; absKey = 'interp_aorta_aneurysm'; }
+        else                            { absSev = 'severe';   absKey = 'interp_aorta_surgical'; }
       }
 
-      // Z-score interpretation (Devereux 2012)
+      // ===== Z-score interpretation (Roman/Devereux) =====
       let zSev = null, zKey = null, zVal = null;
-      if (patient.sex && state.computed.age != null && state.computed.bsa) {
-        zVal = calcAorticZScore(level, valueMM, state.computed.age, patient.sex, state.computed.bsa);
+      if (sex && state.computed.age != null && state.computed.bsa) {
+        zVal = calcAorticZScore(level, valueMM, state.computed.age, sex, state.computed.bsa);
         if (zVal != null) {
           if (zVal <= 2)        { zSev = 'normal';   zKey = 'interp_aorta_normal'; }
           else if (zVal <= 3)   { zSev = 'mild';     zKey = 'interp_aorta_ectasia'; }
@@ -6080,24 +6223,30 @@
         }
       }
 
-      // Annulus without Z-score data → ask for missing inputs
-      if (level === 'annulus' && zSev == null) return { incomplete: 'needPatientData' };
+      // No data at all
+      if (absSev == null && zSev == null) {
+        if (level === 'annulus') return { incomplete: 'needPatientData' };
+        return null;
+      }
 
-      // Pick worse of (absolute, Z) classifications
+      // ===== Pick worse of (absolute, Z) =====
       const order = { 'normal': 0, 'mild': 1, 'moderate': 2, 'severe': 3 };
       let finalSev, finalKey, source;
       if (absSev != null && zSev != null) {
         if ((order[absSev] || 0) >= (order[zSev] || 0)) {
-          finalSev = absSev; finalKey = absKey; source = 'EACVI 2014';
+          finalSev = absSev; finalKey = absKey;
+          source = 'EACVI 2015' + (zVal != null
+            ? ' · Z ' + (zVal >= 0 ? '+' : '') + zVal.toFixed(1)
+            : '');
         } else {
           finalSev = zSev; finalKey = zKey;
-          source = 'Roman/Devereux (Z=' + (zVal >= 0 ? '+' : '') + zVal.toFixed(1) + ')';
+          source = 'Roman/Devereux Z=' + (zVal >= 0 ? '+' : '') + zVal.toFixed(1);
         }
       } else if (absSev != null) {
-        finalSev = absSev; finalKey = absKey; source = 'EACVI 2014';
+        finalSev = absSev; finalKey = absKey; source = 'EACVI 2015';
       } else {
         finalSev = zSev; finalKey = zKey;
-        source = 'Roman/Devereux (Z=' + (zVal >= 0 ? '+' : '') + zVal.toFixed(1) + ')';
+        source = 'Roman/Devereux Z=' + (zVal >= 0 ? '+' : '') + zVal.toFixed(1);
       }
 
       return { severity: finalSev, labelKey: finalKey, source };
@@ -7555,23 +7704,23 @@
       if (lvotR != null || lvotV != null) {
         const lvotParts = [];
         if (lvotR != null) {
-          const pgR = (4 * lvotR * lvotR);
-          let sevR = lvotR >= 3.54 ? 'severe' : (lvotR >= 2.74 ? 'moderate' : 'normal');
-          const obstrR = lvotR >= 2.74;
+          const pgR = (lvotR * lvotR / 2500);
+          let sevR = lvotR >= 354 ? 'severe' : (lvotR >= 274 ? 'moderate' : 'normal');
+          const obstrR = lvotR >= 274;
           lvotParts.push(ru
-            ? 'в покое ' + Narrative.span('Vmax ' + lvotR + ' м/с (PG ' + pgR.toFixed(0) + ' мм рт.ст.)' +
+            ? 'в покое ' + Narrative.span('Vmax ' + lvotR + ' см/с (PG ' + pgR.toFixed(0) + ' мм рт.ст.)' +
                 (obstrR ? ' — обструкция ВТЛЖ' : ''), sevR)
-            : 'at rest ' + Narrative.span('Vmax ' + lvotR + ' m/s (PG ' + pgR.toFixed(0) + ' mmHg)' +
+            : 'at rest ' + Narrative.span('Vmax ' + lvotR + ' cm/s (PG ' + pgR.toFixed(0) + ' mmHg)' +
                 (obstrR ? ' — LVOT obstruction' : ''), sevR));
         }
         if (lvotV != null) {
-          const pgV = (4 * lvotV * lvotV);
-          let sevV = lvotV >= 3.54 ? 'severe' : (lvotV >= 2.74 ? 'moderate' : 'normal');
-          const obstrV = lvotV >= 2.74;
+          const pgV = (lvotV * lvotV / 2500);
+          let sevV = lvotV >= 354 ? 'severe' : (lvotV >= 274 ? 'moderate' : 'normal');
+          const obstrV = lvotV >= 274;
           lvotParts.push(ru
-            ? 'при пробе Вальсальвы ' + Narrative.span('Vmax ' + lvotV + ' м/с (PG ' + pgV.toFixed(0) + ' мм рт.ст.)' +
+            ? 'при пробе Вальсальвы ' + Narrative.span('Vmax ' + lvotV + ' см/с (PG ' + pgV.toFixed(0) + ' мм рт.ст.)' +
                 (obstrV ? ' — провокационная обструкция' : ''), sevV)
-            : 'with Valsalva ' + Narrative.span('Vmax ' + lvotV + ' m/s (PG ' + pgV.toFixed(0) + ' mmHg)' +
+            : 'with Valsalva ' + Narrative.span('Vmax ' + lvotV + ' cm/s (PG ' + pgV.toFixed(0) + ' mmHg)' +
                 (obstrV ? ' — provoked obstruction' : ''), sevV));
         }
         parts.push((ru ? 'LVOT: ' : 'LVOT: ') + lvotParts.join(', ') + '.');
@@ -8983,20 +9132,20 @@
       if (opening && opening.key === 'hcm') {
         const lvotR = Param.values.LVOT_Vmax_rest;
         const lvotV = Param.values.LVOT_Vmax_valsalva;
-        const obstrR = (lvotR != null && lvotR >= 2.74);
-        const obstrV = (lvotV != null && lvotV >= 2.74);
+        const obstrR = (lvotR != null && lvotR >= 274);
+        const obstrV = (lvotV != null && lvotV >= 274);
         if (obstrR || obstrV) {
           const parts = [];
           if (obstrR) {
-            const pg = (4 * lvotR * lvotR).toFixed(0);
+            const pg = (lvotR * lvotR / 2500).toFixed(0);
             parts.push(ru ? 'в покое PG ' + pg + ' мм рт.ст.' : 'at rest PG ' + pg + ' mmHg');
           }
           if (obstrV) {
-            const pg = (4 * lvotV * lvotV).toFixed(0);
+            const pg = (lvotV * lvotV / 2500).toFixed(0);
             parts.push(ru ? 'при пробе Вальсальвы PG ' + pg + ' мм рт.ст.'
                           : 'with Valsalva PG ' + pg + ' mmHg');
           }
-          const sev = (lvotR >= 3.54 || lvotV >= 3.54) ? 'severe' : 'moderate';
+          const sev = (lvotR >= 354 || lvotV >= 354) ? 'severe' : 'moderate';
           sentences.push(Conclusion.span(
             (ru ? 'Динамическая обструкция выходного тракта ЛЖ (' : 'Dynamic LV outflow tract obstruction (')
             + parts.join(', ') + ').', sev));
@@ -9136,10 +9285,28 @@
         }
       }
 
+      // Final fallback — if NO pathological sentences accumulated, output
+      // standard "no abnormalities" statement. We only do this when at
+      // least some data has been entered (to avoid empty preview).
+      if (sentences.length === 0) {
+        const anyDataEntered = Object.keys(Param.values).some(k => {
+          const v = Param.values[k];
+          if (v == null || v === '' || v === 'no') return false;
+          // Defaults like "no" should not count as "data entered"
+          const spec = PARAMS[k];
+          if (spec && spec.default != null && v === spec.default) return false;
+          return true;
+        });
+        if (anyDataEntered) {
+          sentences.push(Conclusion.span(
+            ru ? 'Патологических структурных и гемодинамических изменений не выявлено.'
+               : 'No pathological structural or hemodynamic changes detected.',
+            'normal'));
+        }
+      }
+
       return sentences.join(' ');
     },
-
-    /* ===== Plain-text version (HTML stripped, for textarea seed & export) ===== */
     buildPlain() {
       return Narrative.stripHtml(Conclusion.build());
     },
@@ -9260,21 +9427,20 @@
         // Grade I diastolic dysfunction — impaired relaxation
         MV_E: 60, MV_A: 80, MV_DT: 240, MV_IVRT: 110,
         e_sept: 5, e_lat: 7, a_sept: 10, a_lat: 11,
-        TV_Vmax: 2.5,
+        TV_Vmax: 250,
         RVD1: 35, RVD2: 28, RVOTprox: 28, RVOTdist: 22, RVWT: 4,
         TAPSE: 22, RV_Sp: 12, FAC: 45,
         IVC_diameter: 17, IVC_collapse: 'good',
         DIA_rhythm: 'sinus',
-        MV_Vmax: 0.9, MV_PGmax: 3, MV_PGmean: 1.5,
+        MV_Vmax: 90, MV_PGmean: 1.5,
         MV_leaflets: 'normal', MV_mobility: 'preserved', MV_calcification: 'no',
         MV_regurgitation: 'minimal', MV_morphology: 'normal',
-        AV_Vmax: 1.3, AV_PGmax: 7, AV_PGmean: 4,
+        AV_Vmax: 130, AV_PGmean: 4,
         AV_leaflets: 'echogenic', AV_mobility: 'preserved', AV_calcification: 'no',
-        AV_regurgitation: 'none',
-        TV_PGmax: 1, TV_PGmean: 0.5,
+        AV_regurgitation: 'none', TV_PGmean: 0.5,
         TV_leaflets: 'normal', TV_mobility: 'preserved', TV_calcification: 'no',
         TV_regurgitation: 'minimal',
-        PV_Vmax: 0.9, PV_PGmax: 4, PV_PGmean: 2,
+        PV_Vmax: 90, PV_PGmean: 2,
         PV_leaflets: 'normal', PV_mobility: 'preserved', PV_calcification: 'no',
         PV_regurgitation: 'none'
       },
@@ -9297,26 +9463,25 @@
         MPA: 25,
         MV_E: 110, MV_A: 60, MV_DT: 150,
         e_sept: 5, e_lat: 7,
-        TV_Vmax: 2.8,
+        TV_Vmax: 280,
         RVD1: 38, RVD2: 32, RVOTprox: 30, RVOTdist: 24, RVWT: 5,
         TAPSE: 17, RV_Sp: 10, FAC: 38,
         IVC_diameter: 20, IVC_collapse: 'good',
         DIA_rhythm: 'sinus',
         // Secondary MR: tethering morphology + significant tenting
-        MV_Vmax: 1.0, MV_PGmax: 4, MV_PGmean: 2,
+        MV_Vmax: 100, MV_PGmean: 2,
         MV_leaflets: 'normal', MV_mobility: 'preserved', MV_calcification: 'no',
         MV_regurgitation: 'moderate',
         MV_morphology: 'tethering',
         MR_coaptHeight: 12, MR_coaptDepth: 8, MR_tentingArea: 2.0,
-        MR_PISA_R: 7, MR_Vmax: 4.5,
+        MR_PISA_R: 7, MR_Vmax: 450,
         MR_EROA: 0.30, MR_RVol: 50, MR_VC: 5.5,
-        AV_Vmax: 1.3, AV_PGmax: 7, AV_PGmean: 4,
+        AV_Vmax: 130, AV_PGmean: 4,
         AV_leaflets: 'normal', AV_mobility: 'preserved', AV_calcification: 'no',
-        AV_regurgitation: 'none',
-        TV_PGmax: 1, TV_PGmean: 0.5,
+        AV_regurgitation: 'none', TV_PGmean: 0.5,
         TV_leaflets: 'normal', TV_mobility: 'preserved', TV_calcification: 'no',
         TV_regurgitation: 'minimal',
-        PV_Vmax: 0.9, PV_PGmax: 4, PV_PGmean: 2,
+        PV_Vmax: 90, PV_PGmean: 2,
         PV_leaflets: 'normal', PV_mobility: 'preserved', PV_calcification: 'no',
         PV_regurgitation: 'none'
       },
@@ -9339,18 +9504,18 @@
         MPA: 30,
         MV_E: 95, MV_A: 70, MV_DT: 150,
         e_sept: 5, e_lat: 7,
-        TV_Vmax: 3.8,
-        PR_EDV: 1.5,
+        TV_Vmax: 380,
+        PR_EDV: 150,
         RVOT_VTI: 12,
         PA_AT: 90,
         RVD1: 42, RVD2: 35, RVOTprox: 38, RVOTdist: 28, RVWT: 5,
         TAPSE: 15, RV_Sp: 8, FAC: 32,
         IVC_diameter: 23, IVC_collapse: 'poor',
         DIA_rhythm: 'sinus',
-        MV_Vmax: 1.0, MV_PGmax: 4, MV_PGmean: 2,
+        MV_Vmax: 100, MV_PGmean: 2,
         MV_leaflets: 'normal', MV_mobility: 'preserved', MV_calcification: 'no',
         MV_regurgitation: 'minimal', MV_morphology: 'normal',
-        AV_Vmax: 1.3, AV_PGmax: 7, AV_PGmean: 4,
+        AV_Vmax: 130, AV_PGmean: 4,
         AV_leaflets: 'echogenic', AV_mobility: 'preserved', AV_calcification: 'no',
         AV_regurgitation: 'minimal',
         // TV_PGmax derived from TR-jet (4×3.8² ≈ 58); PGmean is the
@@ -9358,7 +9523,7 @@
         TV_PGmax: 58, TV_PGmean: 0.5,
         TV_leaflets: 'normal', TV_mobility: 'preserved', TV_calcification: 'no',
         TV_regurgitation: 'moderate',
-        PV_Vmax: 0.9, PV_PGmax: 4, PV_PGmean: 2,
+        PV_Vmax: 90, PV_PGmean: 2,
         PV_leaflets: 'normal', PV_mobility: 'preserved', PV_calcification: 'no',
         PV_regurgitation: 'minimal'
       },
@@ -9384,8 +9549,8 @@
         // Normal diastolic function
         MV_E: 75, MV_A: 65, MV_DT: 180,
         e_sept: 9, e_lat: 12,
-        TV_Vmax: 4.2,
-        PR_EDV: 1.8,
+        TV_Vmax: 420,
+        PR_EDV: 180,
         PA_AT: 80,
         RVOT_VTI: 9,
         // RV: dilated, hypertrophic, dysfunction
@@ -9393,10 +9558,10 @@
         TAPSE: 14, RV_Sp: 8, FAC: 30,
         IVC_diameter: 24, IVC_collapse: 'poor',
         DIA_rhythm: 'sinus',
-        MV_Vmax: 0.9, MV_PGmax: 3, MV_PGmean: 1.5,
+        MV_Vmax: 90, MV_PGmean: 1.5,
         MV_leaflets: 'normal', MV_mobility: 'preserved', MV_calcification: 'no',
         MV_regurgitation: 'minimal', MV_morphology: 'normal',
-        AV_Vmax: 1.1, AV_PGmax: 5, AV_PGmean: 3,
+        AV_Vmax: 110.0, AV_PGmean: 3,
         AV_leaflets: 'normal', AV_mobility: 'preserved', AV_calcification: 'no',
         AV_regurgitation: 'none',
         // TV_PGmax derived from TR-jet (4×4.2² ≈ 70.6); PGmean here is
@@ -9404,8 +9569,8 @@
         TV_PGmax: 70.6, TV_PGmean: 0.5,
         TV_leaflets: 'normal', TV_mobility: 'preserved', TV_calcification: 'no',
         TV_regurgitation: 'moderate',
-        TR_PISA_R: 7, TR_Vmax: 4.2, TR_EROA: 0.25, TR_RVol: 35, TR_VC: 6,
-        PV_Vmax: 1.0, PV_PGmax: 4, PV_PGmean: 2,
+        TR_PISA_R: 7, TR_Vmax: 420, TR_EROA: 0.25, TR_RVol: 35, TR_VC: 6,
+        PV_Vmax: 100, PV_PGmean: 2,
         PV_leaflets: 'normal', PV_mobility: 'preserved', PV_calcification: 'no',
         PV_regurgitation: 'moderate',
         PR_VC: 5, PR_PHT: 100
@@ -9510,8 +9675,12 @@
     if (window.EchoNarrative)   Narrative.render();
     if (window.EchoConclusion)  Conclusion.render();
 
-    // 9. Scroll to top so the user sees the result
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    // 9. Scroll to calculator (NOT to the very top — top is the landing hero)
+    const calc = document.getElementById('calculator');
+    if (calc) {
+      const top = calc.getBoundingClientRect().top + window.pageYOffset - 70;
+      window.scrollTo({ top, behavior: 'smooth' });
+    }
   }
 
   window.EchoDemos = Demos;
@@ -9695,7 +9864,11 @@
       render();
       WMA.render();
       if (window.EchoParam) Param.refresh();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      const calc = document.getElementById('calculator');
+      if (calc) {
+        const top = calc.getBoundingClientRect().top + window.pageYOffset - 70;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
 
       // Build status message
       const lines = [];
@@ -9818,7 +9991,18 @@
             if (codeValue) {
               const key = DataImport.codeMap[codeValue];
               if (key && PARAMS[key]) {
-                result.values[key] = numericValue;
+                // Unit-aware conversion: DICOM SR stores velocities in m/s,
+                // but this app keeps Doppler velocities in cm/s.
+                // If the target param's unit is cm/s, multiply by 100.
+                let val = numericValue;
+                const targetUnit = PARAMS[key].unit;
+                if (targetUnit === 'см/с' && val < 15) {
+                  // Heuristic: if numerical value is implausibly small for
+                  // cm/s (≤15) but typical for m/s (≤15 m/s), it came in m/s.
+                  // Convert: m/s → cm/s.
+                  val = val * 100;
+                }
+                result.values[key] = val;
               } else {
                 result._unmappedCodes.push({
                   code: codeValue,
@@ -10022,17 +10206,39 @@
         value: P.IVC_diameter.toFixed(0) + ' мм / ' + t('ivc_collapse_poor')
       });
     }
-    if (P.RAA != null && P.RAA > 18) {
+    // RA enlargement sign — use INDEXED metric (RAAi) when available.
+    // ESC/ERS 2022 considers RAA >18 cm² (or RAAi clearly above ULN) as a
+    // PH sign. We require a margin above ULN (≥1 cm²/m² over ULN) to avoid
+    // flagging borderline-normal RAAi values (a 50-year-old male athlete with
+    // RAAi 9.3 vs ULN 9 is not truly "enlarged").
+    if (P.RAAi != null) {
+      const sex = state.patient && state.patient.sex;
+      const uln = sex === 'F' ? 8 : 9;
+      // Use a margin: only count as sign when RAAi clearly exceeds ULN
+      if (P.RAAi > uln + 1) {
+        result.signs.push({
+          key: 'signRAA',
+          value: P.RAAi.toFixed(1) + ' см²/м²' +
+            (P.RAA != null ? ' (RAA ' + P.RAA.toFixed(1) + ' см²)' : '')
+        });
+      }
+    } else if (P.RAA != null && P.RAA > 18) {
       result.signs.push({ key: 'signRAA', value: P.RAA.toFixed(1) + ' см²' });
     }
-    const hasSigns = result.signs.length > 0;
+    // ESC/ERS 2022: probability upgrade requires ≥2 echo signs of PH
+    // (not ≥1). With only 1 sign, probability stays at the TR-Vmax level.
+    const signCount = result.signs.length;
+    const hasMultipleSigns = signCount >= 2;
 
-    // Probability
+    // Probability — ESC/ERS 2022 thresholds (TR_Vmax in cm/s)
+    //   ≤280:        0–1 signs → low | ≥2 signs → intermediate
+    //   281–340:     0–1 signs → intermediate | ≥2 signs → high
+    //   >340:        always high
     if (result.trVmax != null) {
-      if (result.trVmax <= 2.8) {
-        result.probability = hasSigns ? 'intermediate' : 'low';
-      } else if (result.trVmax <= 3.4) {
-        result.probability = hasSigns ? 'high' : 'intermediate';
+      if (result.trVmax <= 280) {
+        result.probability = hasMultipleSigns ? 'intermediate' : 'low';
+      } else if (result.trVmax <= 340) {
+        result.probability = hasMultipleSigns ? 'high' : 'intermediate';
       } else {
         result.probability = 'high';
       }
@@ -10042,8 +10248,24 @@
       result.probability = 'insufficient';
     }
 
-    // Phenotype
-    if (result.mPAP != null && result.mPAP >= 25) {
+    // Phenotype — ESC/ERS 2022 definitions:
+    //   PH: mPAP >20 mmHg
+    //   Pre-capillary:        PAWP ≤15 AND PVR >2 WU
+    //   Iso post-capillary:   PAWP >15 AND PVR ≤2
+    //   Combined pre/post:    PAWP >15 AND PVR >2
+    // E/e' >14 is the echo surrogate for elevated PAWP (PAWP >15)
+    //
+    // Caveat: when mPAP is derived from sPAP via Chemla formula
+    // (0.61·sPAP + 2), a normal sPAP (<36) can still produce mPAP ≈21
+    // — formally >20 but clinically not PH. We require either:
+    //   - mPAP measured directly (PR mean gradient available), OR
+    //   - sPAP itself elevated (≥36), OR
+    //   - mPAP clearly >25 (beyond the formula's borderline zone)
+    const directMPAP = (P.PR_meanG != null);
+    const sPAPelevated = (P.sPAP != null && P.sPAP >= 36);
+    const mPAPclear = (result.mPAP != null && result.mPAP > 25);
+    if (result.mPAP != null && result.mPAP > 20 &&
+        (directMPAP || sPAPelevated || mPAPclear)) {
       const eeAvg = P.E_e_avg;
       const pvr = result.PVR;
       const missing = [];
@@ -10053,7 +10275,7 @@
 
       if (eeAvg != null && pvr != null) {
         const elevatedPAWP = eeAvg > 14;
-        const elevatedPVR  = pvr  >= 3;
+        const elevatedPVR  = pvr  > 2;
         if (!elevatedPAWP && elevatedPVR)      result.phenotype = 'precap';
         else if (elevatedPAWP && !elevatedPVR) result.phenotype = 'iso_postcap';
         else if (elevatedPAWP && elevatedPVR)  result.phenotype = 'combined';
@@ -10120,6 +10342,16 @@
       'combined':     'phenoCombined',
       'undetermined': 'phenoUndetermined'
     };
+    // "No PH" applies when:
+    //   - mPAP ≤20 (ESC 2022 normal), OR
+    //   - mPAP only mildly >20 by Chemla formula AND sPAP is normal
+    //     (formula-derived mPAP near 21 from a normal sPAP is not PH)
+    const sPAP = r.sPAP;
+    const directMPAP = (Param.values.PR_meanG != null);
+    const formulaBorderline = (!directMPAP && r.mPAP != null && r.mPAP <= 25 &&
+                                sPAP != null && sPAP < 36);
+    const noPH = (r.mPAP != null && (r.mPAP <= 20 || formulaBorderline));
+
     if (r.phenotype === 'incomplete') {
       phenoEl.innerHTML = '<strong>' + t('phenoLabel') + ':</strong> ' +
         t('phenoIncomplete') + ' (' + r.missingForPhenotype.map(k => t(k)).join(', ') + ')';
@@ -10127,7 +10359,7 @@
     } else if (r.phenotype && phenoMap[r.phenotype]) {
       phenoEl.innerHTML = '<strong>' + t('phenoLabel') + ':</strong> ' + t(phenoMap[r.phenotype]);
       phenoEl.style.display = '';
-    } else if (r.mPAP != null && r.mPAP < 25) {
+    } else if (noPH) {
       phenoEl.innerHTML = '<strong>' + t('phenoLabel') + ':</strong> ' + t('phenoNoPH');
       phenoEl.style.display = '';
     } else {
@@ -10212,7 +10444,7 @@
         { key: 'cE_latLow',   has: eLat   != null, met: eLat   != null && eLat   < 10 },
         { key: 'cE_eAvgHigh', has: EeAvg  != null, met: EeAvg  != null && EeAvg  > 14 },
         { key: 'cLAVi',       has: lavi   != null, met: lavi   != null && lavi   > 34 },
-        { key: 'cTRVmax',     has: trVmax != null, met: trVmax != null && trVmax > 2.8 }
+        { key: 'cTRVmax',     has: trVmax != null, met: trVmax != null && trVmax > 280 }
       ];
       const pos = checks.filter(c => c.met).length;
       const ev  = checks.filter(c => c.has).length;
@@ -10261,7 +10493,7 @@
         const checks = [
           { key: 'cE_eAvgHigh', has: EeAvg  != null, met: EeAvg  != null && EeAvg  > 14 },
           { key: 'cLAVi',       has: lavi   != null, met: lavi   != null && lavi   > 34 },
-          { key: 'cTRVmax',     has: trVmax != null, met: trVmax != null && trVmax > 2.8 }
+          { key: 'cTRVmax',     has: trVmax != null, met: trVmax != null && trVmax > 280 }
         ];
         const pos = checks.filter(c => c.met).length;
         const ev  = checks.filter(c => c.has).length;
@@ -10282,7 +10514,7 @@
       const hasEeSept = EeSept != null, hasDT = DT != null, hasTR = trVmax != null;
       const eeSeptHigh = hasEeSept && EeSept > 11;
       const dtShort = hasDT && DT < 160;
-      const trHigh = hasTR && trVmax > 2.8;
+      const trHigh = hasTR && trVmax > 280;
       const evaluable = (hasEeSept ? 1 : 0) + (hasDT ? 1 : 0) + (hasTR ? 1 : 0);
       const positives = (eeSeptHigh ? 1 : 0) + (dtShort ? 1 : 0) + (trHigh ? 1 : 0);
       if (evaluable < 1) {
@@ -10771,6 +11003,110 @@
     applyLanguage(currentLang);
     readInputs();
     render();
+
+    // ============================================================
+    // CONTENT PROTECTION
+    // ------------------------------------------------------------
+    // These guards are deliberately limited — they raise the bar for
+    // casual users (right-click "Save as", drag-to-save, Ctrl+S/U/P/I/C
+    // on the page chrome). They CANNOT fully prevent a determined user
+    // from saving the page (browsers always allow View Source via menus,
+    // and curl/wget bypass everything client-side).
+    // Form fields remain fully functional — input/copy/paste in
+    // textareas/inputs is intentionally preserved for clinical workflow.
+    // ============================================================
+    initContentProtection();
+  }
+
+  function initContentProtection() {
+    const isFormField = (el) => {
+      if (!el) return false;
+      const tag = (el.tagName || '').toUpperCase();
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return true;
+      if (el.isContentEditable) return true;
+      // Allow within AI output blocks where user may want to copy
+      if (el.closest && (el.closest('.narrative__output') ||
+                         el.closest('.conclusion__output') ||
+                         el.closest('[data-allow-select]'))) return true;
+      return false;
+    };
+
+    // 1. Block right-click context menu (everywhere except form fields)
+    document.addEventListener('contextmenu', (e) => {
+      if (!isFormField(e.target)) {
+        e.preventDefault();
+        return false;
+      }
+    });
+
+    // 2. Block drag-to-save for images and content
+    document.addEventListener('dragstart', (e) => {
+      if (!isFormField(e.target)) {
+        e.preventDefault();
+        return false;
+      }
+    });
+
+    // 3. Block keyboard shortcuts that trigger save / view source / devtools
+    document.addEventListener('keydown', (e) => {
+      const key = (e.key || '').toLowerCase();
+      const ctrl = e.ctrlKey || e.metaKey;
+      const shift = e.shiftKey;
+
+      // F12 — open DevTools
+      if (e.key === 'F12') {
+        e.preventDefault();
+        return false;
+      }
+      // Ctrl+S / Cmd+S — Save Page
+      if (ctrl && key === 's') {
+        e.preventDefault();
+        return false;
+      }
+      // Ctrl+U / Cmd+U — View Source
+      if (ctrl && key === 'u') {
+        e.preventDefault();
+        return false;
+      }
+      // Ctrl+Shift+I / Cmd+Opt+I — Inspector
+      if (ctrl && shift && key === 'i') {
+        e.preventDefault();
+        return false;
+      }
+      // Ctrl+Shift+J — Console
+      if (ctrl && shift && key === 'j') {
+        e.preventDefault();
+        return false;
+      }
+      // Ctrl+Shift+C — Inspect Element
+      if (ctrl && shift && key === 'c') {
+        e.preventDefault();
+        return false;
+      }
+      // Ctrl+P / Cmd+P — Print is allowed (we have a print button) so skip
+      // Ctrl+A — Select All blocked outside form fields
+      if (ctrl && key === 'a' && !isFormField(e.target)) {
+        e.preventDefault();
+        return false;
+      }
+    });
+
+    // 4. Disable text selection via clearSelection on selectstart
+    //    (CSS already handles this, but JS belt-and-suspenders)
+    document.addEventListener('selectstart', (e) => {
+      if (!isFormField(e.target)) {
+        e.preventDefault();
+        return false;
+      }
+    });
+
+    // 5. Block copy of large content blocks (form-field copy still works)
+    document.addEventListener('copy', (e) => {
+      if (!isFormField(e.target)) {
+        e.preventDefault();
+        return false;
+      }
+    });
   }
 
   if (document.readyState === 'loading') {
